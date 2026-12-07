@@ -780,6 +780,8 @@ button {
 
 .pillar-card__title {
   margin-top: 12px;
+  font-size: clamp(24px, 2.8vw, 44px);
+  overflow-wrap: break-word;
 }
 
 .pillar-card__desc {
