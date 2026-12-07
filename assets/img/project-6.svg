@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="archWall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1b1c20"/>
+      <stop offset="55%" stop-color="#121316"/>
+      <stop offset="100%" stop-color="#0b0b0c"/>
+    </linearGradient>
+    <linearGradient id="softboxGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#d4d4d8" stop-opacity="0.58"/>
+    </linearGradient>
+    <filter id="blur22">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#archWall)"/>
+  <!-- Diagonal architectural light wash -->
+  <polygon points="0,120 490,0 800,320 800,900 190,1000" fill="#ffffff" opacity="0.045"/>
+  <polygon points="180,280 560,180 680,720 290,820" fill="#a8437b" opacity="0.09" filter="url(#blur22)"/>
+  <!-- Matte black reflector & glowing softbox rectangle edge -->
+  <polygon points="95,180 390,130 430,680 135,730" fill="#09090b" stroke="#2c2d32" stroke-width="2"/>
+  <polygon points="470,210 695,260 660,645 435,595" fill="#141518"/>
+  <polygon points="484,226 680,270 648,628 452,584" fill="url(#softboxGlow)" opacity="0.88"/>
+  <polygon points="484,226 680,270 648,628 452,584" fill="#ffffff" opacity="0.22" filter="url(#blur22)"/>
+</svg>

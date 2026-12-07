@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="whiteCyc" cx="50%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="68%" stop-color="#f3f4f6"/>
+      <stop offset="100%" stop-color="#dfe2e7"/>
+    </radialGradient>
+    <pattern id="gingham" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect width="24" height="24" fill="#f2f4f8"/>
+      <rect width="12" height="24" fill="#2d3b66" opacity="0.48"/>
+      <rect width="24" height="12" fill="#2d3b66" opacity="0.48"/>
+    </pattern>
+    <linearGradient id="navyDuvet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e2942"/>
+      <stop offset="100%" stop-color="#0f1524"/>
+    </linearGradient>
+    <filter id="dropShadow">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#whiteCyc)"/>
+  <!-- Studio shadow under furniture -->
+  <ellipse cx="400" cy="705" rx="285" ry="34" fill="#8b929e" opacity="0.45" filter="url(#dropShadow)"/>
+  <!-- Headboard -->
+  <rect x="145" y="340" width="510" height="165" rx="14" fill="url(#gingham)" stroke="#c5ccd9" stroke-width="2"/>
+  <!-- Pillows -->
+  <rect x="185" y="388" width="165" height="92" rx="16" fill="url(#gingham)"/>
+  <rect x="450" y="388" width="165" height="92" rx="16" fill="url(#gingham)"/>
+  <rect x="210" y="425" width="180" height="72" rx="16" fill="#182138"/>
+  <rect x="410" y="425" width="180" height="72" rx="16" fill="#182138"/>
+  <!-- Bed base & sculpted navy duvet -->
+  <rect x="120" y="605" width="560" height="82" rx="8" fill="url(#gingham)"/>
+  <path d="M110 515 c0-22 18-38 40-38 h500 c22 0 40 16 40 38 l16 105 c0 16-12 28-28 28 h-556 c-16 0-28-12-28-28z" fill="url(#navyDuvet)"/>
+  <rect x="155" y="685" width="14" height="24" rx="3" fill="#232833"/>
+  <rect x="631" y="685" width="14" height="24" rx="3" fill="#232833"/>
+</svg>

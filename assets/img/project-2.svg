@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="silverKey" cx="54%" cy="46%" r="55%">
+      <stop offset="0%" stop-color="#c4c4c4"/>
+      <stop offset="48%" stop-color="#707070"/>
+      <stop offset="85%" stop-color="#292929"/>
+      <stop offset="100%" stop-color="#111111"/>
+    </radialGradient>
+    <filter id="grainBW">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 0.08"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="blurSoft">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+  <rect width="800" height="1000" fill="#121213"/>
+  <!-- 9:16 inner cinema frame with blurred dark pillarbox -->
+  <rect x="135" y="0" width="530" height="1000" fill="url(#silverKey)"/>
+  <ellipse cx="420" cy="495" rx="190" ry="260" fill="#e5e5e5" opacity="0.24" filter="url(#blurSoft)"/>
+  <!-- High-fashion silhouette composition -->
+  <g fill="#1c1c1e" opacity="0.86">
+    <ellipse cx="385" cy="475" rx="82" ry="102"/>
+    <path d="M185 830 c35-145 120-235 235-235 125 0 210 92 245 235 v170 h-480z"/>
+  </g>
+  <!-- Editorial draped fabric highlight -->
+  <path d="M135 670 c110 40 245-18 395 45 70 30 105 85 135 155 v130 h-530z" fill="#e6e6e6" opacity="0.32"/>
+  <rect width="800" height="1000" filter="url(#grainBW)"/>
+</svg>

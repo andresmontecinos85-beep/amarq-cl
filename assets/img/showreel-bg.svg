@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="indigoMist" cx="72%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#22234a" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#141529" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0b0b0c" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="streak" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6b74c9" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#8b95f0" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#6b74c9" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur40">
+      <feGaussianBlur stdDeviation="36"/>
+    </filter>
+    <filter id="blur8">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="#0b0b0c"/>
+  <rect width="1600" height="900" fill="url(#indigoMist)"/>
+  <!-- Diagonal atmospheric volumetric light streaks -->
+  <g filter="url(#blur40)">
+    <polygon points="780,0 960,0 1380,900 1120,900" fill="url(#streak)"/>
+    <polygon points="1040,0 1180,0 1560,760 1420,900" fill="url(#streak)" opacity="0.65"/>
+    <ellipse cx="1180" cy="410" rx="280" ry="200" fill="#a8437b" opacity="0.1"/>
+  </g>
+  <!-- Subtle dust bokeh particles -->
+  <g fill="#cfd5ff" filter="url(#blur8)" opacity="0.24">
+    <circle cx="960" cy="210" r="5"/>
+    <circle cx="1120" cy="340" r="8"/>
+    <circle cx="1280" cy="260" r="4"/>
+    <circle cx="1390" cy="490" r="7"/>
+    <circle cx="1060" cy="560" r="6"/>
+    <circle cx="1210" cy="680" r="9"/>
+    <circle cx="880" cy="410" r="4"/>
+    <circle cx="1440" cy="180" r="5"/>
+  </g>
+</svg>

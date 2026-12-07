@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="warmRim" cx="68%" cy="38%" r="54%">
+      <stop offset="0%" stop-color="#c98f4d" stop-opacity="0.52"/>
+      <stop offset="45%" stop-color="#613d1c" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0b0b0c" stop-opacity="1"/>
+    </radialGradient>
+    <filter id="blur24">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+  <rect width="800" height="1000" fill="#0b0b0c"/>
+  <rect width="800" height="1000" fill="url(#warmRim)"/>
+  <!-- Dramatic rim-lit author silhouette -->
+  <ellipse cx="445" cy="390" rx="145" ry="175" fill="#e5b378" opacity="0.2" filter="url(#blur24)"/>
+  <g fill="#0e0d0c">
+    <circle cx="400" cy="360" r="102"/>
+    <path d="M160 880 c28-215 110-325 240-325 130 0 212 110 240 325 v120 h-480z"/>
+  </g>
+  <!-- Rim edge highlight stroke -->
+  <path d="M475 280 c28 45 24 115-10 155" fill="none" stroke="#eab982" stroke-width="4" opacity="0.65" stroke-linecap="round"/>
+  <path d="M510 580 c68 45 102 128 122 260" fill="none" stroke="#c98f4d" stroke-width="3" opacity="0.4" stroke-linecap="round"/>
+</svg>

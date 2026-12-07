@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="cyc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c9ccd1"/>
+      <stop offset="52%" stop-color="#dfe2e6"/>
+      <stop offset="78%" stop-color="#9ca1a8"/>
+      <stop offset="100%" stop-color="#3f434a"/>
+    </linearGradient>
+    <radialGradient id="floorGlow" cx="50%" cy="64%" r="55%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="70%" stop-color="#8b9098" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#141416" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="softboxFace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#cfd4dc"/>
+    </linearGradient>
+    <filter id="blur20">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="900" fill="url(#cyc)"/>
+  <ellipse cx="600" cy="610" rx="540" ry="210" fill="url(#floorGlow)"/>
+  <!-- Ceiling truss rig -->
+  <g stroke="#2a2d32" stroke-width="5" opacity="0.78">
+    <line x1="0" y1="78" x2="1200" y2="78"/>
+    <line x1="0" y1="112" x2="1200" y2="112"/>
+    <line x1="120" y1="78" x2="160" y2="112"/>
+    <line x1="220" y1="78" x2="260" y2="112"/>
+    <line x1="320" y1="78" x2="360" y2="112"/>
+    <line x1="420" y1="78" x2="460" y2="112"/>
+    <line x1="520" y1="78" x2="560" y2="112"/>
+    <line x1="620" y1="78" x2="660" y2="112"/>
+    <line x1="720" y1="78" x2="760" y2="112"/>
+    <line x1="820" y1="78" x2="860" y2="112"/>
+    <line x1="920" y1="78" x2="960" y2="112"/>
+    <line x1="1020" y1="78" x2="1060" y2="112"/>
+  </g>
+  <!-- Hanging studio softboxes -->
+  <g fill="#1c1e22">
+    <rect x="290" y="130" width="170" height="44" rx="6"/>
+    <rect x="304" y="168" width="142" height="10" rx="2" fill="url(#softboxFace)"/>
+    <rect x="520" y="120" width="160" height="38" rx="6"/>
+    <rect x="534" y="152" width="132" height="9" rx="2" fill="url(#softboxFace)"/>
+    <polygon points="880,150 1050,190 1010,335 840,275" fill="#181a1e"/>
+    <polygon points="892,164 1034,198 1002,318 858,266" fill="url(#softboxFace)" opacity="0.82"/>
+  </g>
+  <!-- Left & right C-stands, scrims, stool -->
+  <g stroke="#181a1e" stroke-linecap="round">
+    <line x1="168" y1="240" x2="168" y2="795" stroke-width="8"/>
+    <line x1="168" y1="795" x2="105" y2="845" stroke-width="7"/>
+    <line x1="168" y1="795" x2="235" y2="845" stroke-width="7"/>
+    <polygon points="80,260 225,215 245,425 95,455" fill="#15171a"/>
+    <line x1="895" y1="295" x2="895" y2="800" stroke-width="8"/>
+    <line x1="895" y1="800" x2="835" y2="852" stroke-width="7"/>
+    <line x1="895" y1="800" x2="958" y2="852" stroke-width="7"/>
+    <circle cx="895" cy="365" r="78" fill="#1b1d21" stroke="none"/>
+    <!-- Center posing stool -->
+    <rect x="556" y="492" width="88" height="12" rx="4" fill="#181a1e" stroke="none"/>
+    <line x1="572" y1="504" x2="554" y2="660" stroke-width="6"/>
+    <line x1="628" y1="504" x2="646" y2="660" stroke-width="6"/>
+    <line x1="600" y1="504" x2="600" y2="664" stroke-width="5"/>
+  </g>
+  <!-- Subtle floor reflection -->
+  <ellipse cx="600" cy="664" rx="75" ry="10" fill="#0b0b0c" opacity="0.28" filter="url(#blur20)"/>
+</svg>
