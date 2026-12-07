@@ -2486,6 +2486,280 @@ body.intro-done .brand-logo {
 }
 
 /* ==========================================================================
+   AJUSTE PROPORCIONAL MÓVIL (< 768px) — Escala refinada y compacta
+   ========================================================================== */
+
+@media (max-width: 767px) {
+  :root {
+    --nav-h: 58px;
+    --gutter: 18px;
+    --section: 52px;
+    --radius-s: 10px;
+    --radius-m: 14px;
+    --radius-l: 18px;
+  }
+
+  body {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .section-nn--tight {
+    padding-block: 36px;
+  }
+
+  .t-hero {
+    font-size: clamp(28px, 7.6vw, 34px);
+    line-height: 1.05;
+    letter-spacing: -0.028em;
+  }
+
+  .t-h2 {
+    font-size: clamp(23px, 6vw, 28px);
+    line-height: 1.1;
+  }
+
+  .t-h3 {
+    font-size: 18px;
+    line-height: 1.2;
+  }
+
+  .t-lead {
+    font-size: 15px;
+    line-height: 1.48;
+  }
+
+  .t-eyebrow {
+    font-size: 11px;
+  }
+
+  /* Header y logos exactos para móvil */
+  .brand-logo__img {
+    width: 98px;
+    height: 20px;
+  }
+
+  .footer-logo {
+    width: 117px;
+    height: 24px;
+    margin-bottom: 14px;
+  }
+
+  .menu-toggle {
+    width: 38px;
+    height: 38px;
+    gap: 5px;
+  }
+
+  .mobile-drawer__nav a {
+    font-size: 26px;
+  }
+
+  /* Botones proporcionados en pantalla móvil */
+  .btn--lg {
+    min-height: 44px;
+    padding-inline: 20px;
+    font-size: 11.5px;
+  }
+
+  .btn--sm {
+    min-height: 38px;
+    padding-inline: 14px;
+    font-size: 11px;
+  }
+
+  .btn--nav {
+    min-height: 38px;
+    padding-inline: 16px;
+    font-size: 11px;
+  }
+
+  /* Hero compacto y equilibrado */
+  .hero {
+    min-height: 86svh;
+  }
+
+  .hero--compact {
+    min-height: 48svh;
+  }
+
+  .hero__content {
+    padding-top: calc(var(--nav-h) + 28px);
+    padding-bottom: 40px;
+  }
+
+  .hero__lead {
+    margin-top: 14px;
+  }
+
+  .hero__sub {
+    margin-top: 12px;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .hero__cta-row {
+    margin-top: 22px;
+    gap: 10px;
+  }
+
+  .hero__price {
+    font-size: 12px;
+    margin-top: 4px;
+  }
+
+  .hero__scroll {
+    bottom: 14px;
+  }
+
+  /* Tarjetas de Áreas, Proyectos y Reseñas */
+  .spaces-heading {
+    margin-bottom: 20px;
+  }
+
+  .spaces-grid {
+    gap: 16px;
+  }
+
+  .space-card__media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .space-card__body {
+    padding: 18px;
+  }
+
+  .space-card__desc {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .space-card__cta {
+    margin-top: 14px;
+  }
+
+  .project-card {
+    width: 72vw;
+    max-width: 280px;
+  }
+
+  .project-card__media {
+    aspect-ratio: 4 / 4.2;
+  }
+
+  .project-card__meta {
+    margin-top: 12px;
+  }
+
+  .review-card {
+    width: 78vw;
+    max-width: 300px;
+    padding: 18px;
+  }
+
+  .review-card__quote {
+    margin-top: 12px;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+
+  /* Tarjetas numeradas, servicios y formularios */
+  .num-grid {
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .num-card {
+    padding: 18px;
+  }
+
+  .num-card__title {
+    margin-top: 10px;
+  }
+
+  .num-card__text {
+    margin-top: 6px;
+    font-size: 13.5px;
+  }
+
+  .service-index-grid {
+    gap: 12px;
+  }
+
+  .service-index-card {
+    padding: 16px;
+  }
+
+  .topic-chips {
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .topic-chip {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+
+  .nn-input {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+
+  /* Footer y barra sticky inferior */
+  .marquee__item {
+    font-size: 40px;
+  }
+
+  .site-footer {
+    padding-top: 44px;
+    padding-bottom: 84px;
+  }
+
+  .footer-grid {
+    gap: 24px;
+    margin-top: 28px;
+  }
+
+  .footer-tagline {
+    font-size: 17px;
+  }
+
+  .footer-contact {
+    margin-top: 14px;
+    gap: 6px;
+    font-size: 13px;
+  }
+
+  .footer-col__list {
+    margin-top: 12px;
+    gap: 9px;
+    font-size: 12.5px;
+  }
+
+  .footer-bottom {
+    margin-top: 28px;
+    padding-top: 18px;
+    font-size: 12px;
+  }
+
+  .sticky-bar {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .sticky-bar__actions {
+    gap: 8px;
+  }
+
+  .copy-toast {
+    top: 68px;
+    padding: 10px 16px;
+    font-size: 12px;
+  }
+}
+
+/* ==========================================================================
    ACCESIBILIDAD: REDUCED MOTION
    ========================================================================== */
 
