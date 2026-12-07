@@ -1,22 +1,23 @@
 /* ==========================================================================
-   NONAME — Sistema de Diseño Multipágina (Edición Fácil)
-   Edita las variables en :root para personalizar colores, tipografía y espaciado.
+   ESTUDIO ARQUITECTURA PEÑALOLÉN — Sistema de Diseño (Fondo Blanco / Texto Negro)
+   Edita las variables de :root abajo para personalizar colores, tipografía
+   y espaciado en todo el sitio al instante.
    ========================================================================== */
 
 :root {
-  /* Paleta oscura principal */
-  --bg: #0b0b0c;
-  --bg-2: #141416;
-  --bg-3: #1d1d20;
-  --fg: #f5f5f7;
-  --fg-muted: #a1a1a6;
-  --fg-faint: #6e6e73;
-  --border: rgba(255, 255, 255, 0.10);
+  /* Paleta clara minimalista (fondo blanco, letras negras) */
+  --bg: #ffffff;
+  --bg-2: #f5f5f5;
+  --bg-3: #e8e8ea;
+  --fg: #0b0b0c;
+  --fg-muted: #4a4a4f;
+  --fg-faint: #73737a;
+  --border: rgba(11, 11, 12, 0.12);
 
-  /* Color de acento (cámbialo aquí para adaptar toda la identidad) */
-  --accent: #a8437b;
+  /* Color de acento */
+  --accent: #0b0b0c;
   --accent-ink: #ffffff;
-  --glow: color-mix(in srgb, var(--accent) 14%, transparent);
+  --glow: rgba(11, 11, 12, 0.04);
   --whatsapp: #25d366;
 
   /* Tipografía */
@@ -146,7 +147,7 @@ button {
 
 .t-hero {
   margin: 0;
-  font-size: clamp(44px, 7vw, 112px);
+  font-size: clamp(40px, 6.4vw, 104px);
   line-height: 1.02;
   letter-spacing: -0.03em;
   font-weight: 700;
@@ -222,7 +223,6 @@ button {
     background-color 0.3s var(--ease),
     border-color 0.3s var(--ease),
     color 0.3s var(--ease),
-    filter 0.3s var(--ease),
     transform 0.3s var(--ease);
 }
 
@@ -232,7 +232,7 @@ button {
 }
 
 .btn--accent:hover {
-  filter: brightness(0.92);
+  background-color: #27272a;
 }
 
 .btn--outline {
@@ -242,8 +242,8 @@ button {
 }
 
 .btn--outline:hover {
-  border-color: var(--fg-muted);
-  background-color: rgba(255, 255, 255, 0.04);
+  border-color: var(--fg);
+  background-color: rgba(11, 11, 12, 0.05);
 }
 
 .btn--nav {
@@ -272,7 +272,7 @@ button {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--accent);
+  color: var(--fg);
 }
 
 .link-arrow .arrow {
@@ -341,7 +341,7 @@ button {
 }
 
 /* ==========================================================================
-   HEADER FIJO + MENÚ MÓVIL (sin repaints de backdrop-filter)
+   HEADER FIJO + MENÚ MÓVIL (fondo blanco traslúcido)
    ========================================================================== */
 
 .site-header {
@@ -364,8 +364,8 @@ button {
   height: 140%;
   background: linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 0.72),
-    rgba(0, 0, 0, 0.35) 55%,
+    rgba(255, 255, 255, 0.88),
+    rgba(255, 255, 255, 0.45) 55%,
     transparent
   );
   pointer-events: none;
@@ -377,7 +377,7 @@ button {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-color: rgba(11, 11, 12, 0.80);
+  background-color: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   opacity: 0;
@@ -410,23 +410,18 @@ button {
 .brand-logo {
   display: inline-flex;
   align-items: center;
+  gap: 10px;
   color: var(--fg);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
   transition: opacity 0.3s var(--ease);
 }
 
 .brand-logo:hover {
-  opacity: 0.7;
-}
-
-.brand-logo svg {
-  height: 30px;
-  width: auto;
-}
-
-@media (min-width: 768px) {
-  .brand-logo svg {
-    height: 34px;
-  }
+  opacity: 0.65;
 }
 
 .nav-desktop {
@@ -436,9 +431,9 @@ button {
 }
 
 .nav-desktop a {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
   color: var(--fg-muted);
   transition: color 0.25s var(--ease);
@@ -453,43 +448,6 @@ button {
   display: flex;
   align-items: center;
   gap: 12px;
-}
-
-.lang-pill {
-  display: none;
-  align-items: center;
-  border-radius: 9999px;
-  border: 1px solid var(--border);
-  padding: 2px;
-}
-
-.lang-pill button {
-  padding: 5px 10px;
-  border-radius: 9999px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--fg-muted);
-  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
-}
-
-.lang-pill button.is-active {
-  background-color: var(--fg);
-  color: var(--bg);
-}
-
-.header-togrow {
-  display: none;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--fg-faint);
-  transition: color 0.25s var(--ease);
-}
-
-.header-togrow:hover {
-  color: var(--fg);
 }
 
 .header-phone {
@@ -522,7 +480,7 @@ button {
 }
 
 .menu-toggle:hover {
-  border-color: var(--fg-muted);
+  border-color: var(--fg);
 }
 
 .menu-toggle span {
@@ -542,9 +500,6 @@ button {
 }
 
 @media (min-width: 640px) {
-  .lang-pill {
-    display: inline-flex;
-  }
   .header-reserve {
     display: inline-flex;
   }
@@ -553,9 +508,6 @@ button {
 @media (min-width: 1024px) {
   .nav-desktop {
     display: flex;
-  }
-  .header-togrow {
-    display: block;
   }
   .menu-toggle {
     display: none;
@@ -611,10 +563,6 @@ button {
   color: var(--fg);
 }
 
-.mobile-drawer__nav a.is-accent {
-  color: var(--accent);
-}
-
 .mobile-drawer__meta {
   display: flex;
   flex-wrap: wrap;
@@ -624,12 +572,8 @@ button {
   padding-top: 24px;
 }
 
-.mobile-drawer__meta .lang-pill {
-  display: inline-flex;
-}
-
 /* ==========================================================================
-   SECCIÓN 1: HERO FULL-VIEWPORT (100svh y 70svh)
+   SECCIÓN 1: HERO FULL-VIEWPORT
    ========================================================================== */
 
 .hero {
@@ -644,7 +588,7 @@ button {
 }
 
 .hero--compact {
-  min-height: 70svh;
+  min-height: 68svh;
 }
 
 .hero__media {
@@ -653,8 +597,7 @@ button {
   z-index: -2;
 }
 
-.hero__media img,
-.hero__media video {
+.hero__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -664,14 +607,12 @@ button {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    linear-gradient(
-      to top,
-      var(--bg) 0%,
-      rgba(11, 11, 12, 0.62) 52%,
-      rgba(11, 11, 12, 0.35) 100%
-    ),
-    rgba(11, 11, 12, 0.20);
+  background: linear-gradient(
+    to top,
+    #ffffff 0%,
+    rgba(255, 255, 255, 0.82) 50%,
+    rgba(255, 255, 255, 0.62) 100%
+  );
 }
 
 .hero__content {
@@ -680,7 +621,7 @@ button {
 }
 
 .hero__inner {
-  max-width: 1000px;
+  max-width: 1020px;
 }
 
 .hero__eyebrow {
@@ -730,12 +671,12 @@ button {
 }
 
 .hero__price-main {
-  font-size: 15px;
-  color: var(--fg-muted);
+  font-size: 14px;
+  color: var(--fg);
 }
 
 .hero__price-sub {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--fg-faint);
 }
 
@@ -774,7 +715,7 @@ button {
 }
 
 /* ==========================================================================
-   SECCIÓN 2: TARJETAS DUALES DE PILARES (CREATE / GROW)
+   SECCIÓN 2: TARJETAS DUALES DE PILARES
    ========================================================================== */
 
 .pillars-grid {
@@ -826,9 +767,9 @@ button {
   inset: 0;
   background: linear-gradient(
     to top,
-    var(--bg) 0%,
-    rgba(11, 11, 12, 0.72) 50%,
-    rgba(11, 11, 12, 0.16) 100%
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(255, 255, 255, 0.76) 48%,
+    rgba(255, 255, 255, 0.14) 100%
   );
 }
 
@@ -843,7 +784,7 @@ button {
 
 .pillar-card__desc {
   margin: 14px 0 0;
-  max-width: 40ch;
+  max-width: 42ch;
   font-size: 16px;
   line-height: 1.5;
   color: var(--fg-muted);
@@ -903,9 +844,9 @@ button {
   z-index: 1;
   background: linear-gradient(
     to top,
-    var(--bg) 0%,
-    rgba(11, 11, 12, 0.35) 52%,
-    rgba(11, 11, 12, 0.45) 100%
+    #ffffff 0%,
+    rgba(255, 255, 255, 0.74) 48%,
+    rgba(255, 255, 255, 0.52) 100%
   );
 }
 
@@ -921,10 +862,10 @@ button {
 }
 
 .showreel-watermark svg {
-  width: min(500px, 72vw);
+  width: min(480px, 72vw);
   height: auto;
   color: var(--fg);
-  opacity: 0.9;
+  opacity: 0.14;
   will-change: transform;
 }
 
@@ -943,7 +884,7 @@ button {
 
 .showreel-slides {
   display: grid;
-  max-width: 46ch;
+  max-width: 48ch;
 }
 
 .showreel-slide {
@@ -987,7 +928,7 @@ button {
 }
 
 /* ==========================================================================
-   SECCIÓN 4: OUR SPACES (GRILLA 3 COLUMNAS)
+   SECCIÓN 4: NUESTRAS ÁREAS (GRILLA 3 COLUMNAS)
    ========================================================================== */
 
 .spaces-heading {
@@ -1046,8 +987,8 @@ button {
   bottom: 16px;
   padding: 5px 12px;
   border-radius: 9999px;
-  background-color: rgba(0, 0, 0, 0.58);
-  backdrop-filter: blur(8px);
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border);
   font-size: 12px;
   color: var(--fg);
 }
@@ -1072,7 +1013,7 @@ button {
 }
 
 /* ==========================================================================
-   SECCIÓN 5: PROJECTS (CARRUSEL HORIZONTAL SCROLL-SNAP)
+   SECCIÓN 5: PROYECTOS (CARRUSEL HORIZONTAL SCROLL-SNAP)
    ========================================================================== */
 
 .section-header-row {
@@ -1144,7 +1085,7 @@ button {
 }
 
 /* ==========================================================================
-   SECCIÓN 6: GOOGLE REVIEWS
+   SECCIÓN 6: RESEÑAS
    ========================================================================== */
 
 .reviews-section {
@@ -1162,7 +1103,7 @@ button {
 
 .reviews-top .t-h2 {
   margin-top: 12px;
-  max-width: 14ch;
+  max-width: 16ch;
 }
 
 .google-pill {
@@ -1177,20 +1118,20 @@ button {
 }
 
 .google-pill:hover {
-  border-color: var(--fg-muted);
+  border-color: var(--fg);
 }
 
 .google-pill__score {
   font-size: 22px;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--fg);
 }
 
 .stars {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  color: var(--accent);
+  color: var(--fg);
 }
 
 .stars svg {
@@ -1245,7 +1186,7 @@ button {
 .review-card__author {
   font-size: 14px;
   font-weight: 500;
-  color: var(--fg-muted);
+  color: var(--fg);
 }
 
 .review-card__note {
@@ -1275,33 +1216,10 @@ button {
 }
 
 /* ==========================================================================
-   COMPONENTES DE SUBPÁGINAS (PHOTO, VIDEO, MUSIC, STUDIO, PROJECTS, CONTACT, AGENCY, BOOKING)
+   COMPONENTES DE SUBPÁGINAS
    ========================================================================== */
 
-/* Quick Action Strip (studio.html & agency.html) */
-.quick-strip {
-  padding-top: 12px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--border);
-}
-
-.quick-strip__row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 24px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--fg-muted);
-}
-
-.quick-strip__row a:hover {
-  color: var(--fg);
-}
-
-/* Sticky 3-Column #spaces Switcher (photo.html, video.html, music.html) */
+/* Sticky 3-Column Switcher */
 .spaces-switcher {
   display: grid;
   gap: 32px;
@@ -1335,7 +1253,7 @@ button {
   width: 6px;
   height: 6px;
   border-radius: 9999px;
-  background-color: var(--fg-faint);
+  background-color: var(--bg-3);
   transition: height 0.4s var(--ease), background-color 0.4s var(--ease);
 }
 
@@ -1384,8 +1302,8 @@ button {
   z-index: 2;
   padding: 6px 14px;
   border-radius: 9999px;
-  background-color: rgba(0, 0, 0, 0.58);
-  backdrop-filter: blur(8px);
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border);
   font-size: 12px;
   color: var(--fg);
 }
@@ -1407,12 +1325,12 @@ button {
 
 @media (min-width: 1024px) {
   .space-step {
-    min-height: 76vh;
+    min-height: 72vh;
   }
 }
 
 .space-step__num {
-  color: var(--accent);
+  color: var(--fg);
   margin-bottom: 14px;
 }
 
@@ -1440,11 +1358,11 @@ button {
 }
 
 .space-note span {
-  color: var(--accent);
+  color: var(--fg);
   margin-right: 6px;
 }
 
-/* Hairline Equipment / Gear Accordion */
+/* Hairline Accordion */
 .acc-list {
   margin-top: 40px;
   border-top: 1px solid var(--border);
@@ -1465,13 +1383,9 @@ button {
   transition: color 0.25s var(--ease);
 }
 
-.acc-trigger:hover {
-  color: var(--fg);
-}
-
 .acc-trigger__num {
   font-size: 13px;
-  color: var(--accent);
+  color: var(--fg-faint);
 }
 
 .acc-trigger__title {
@@ -1561,8 +1475,8 @@ button {
 }
 
 .acc-row__qty {
-  font-size: 13px;
-  color: var(--accent);
+  font-size: 12px;
+  color: var(--fg);
 }
 
 /* Masonry Gallery & Lightbox */
@@ -1622,7 +1536,7 @@ button {
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background-color: rgba(8, 8, 9, 0.94);
+  background-color: rgba(11, 11, 12, 0.92);
   backdrop-filter: blur(14px);
   opacity: 0;
   pointer-events: none;
@@ -1641,9 +1555,9 @@ button {
   width: 44px;
   height: 44px;
   border-radius: 9999px;
-  border: 1px solid var(--border);
-  background-color: var(--bg-2);
-  color: var(--fg);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1656,9 +1570,9 @@ button {
   width: 48px;
   height: 48px;
   border-radius: 9999px;
-  border: 1px solid var(--border);
-  background-color: rgba(20, 20, 22, 0.85);
-  color: var(--fg);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1676,17 +1590,17 @@ button {
   max-width: min(92vw, 1100px);
   max-height: 76svh;
   border-radius: var(--radius-m);
-  border: 1px solid var(--border);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   object-fit: contain;
 }
 
 .lightbox__caption {
   margin-top: 16px;
   font-size: 13px;
-  color: var(--fg-muted);
+  color: #e4e4e7;
 }
 
-/* Pricing Cards (photo.html, video.html, music.html) */
+/* Modalidades / Pricing Cards */
 .pricing-grid {
   display: grid;
   gap: 16px;
@@ -1703,15 +1617,6 @@ button {
   .pricing-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
-  }
-  .pricing-grid--4 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1280px) {
-  .pricing-grid--4 {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -1742,7 +1647,7 @@ button {
 
 .pricing-card:hover {
   transform: translateY(-4px);
-  border-color: var(--fg-faint);
+  border-color: var(--fg);
 }
 
 .pricing-card:hover::before {
@@ -1751,15 +1656,15 @@ button {
 
 .pricing-card__price {
   margin-top: 16px;
-  font-size: clamp(24px, 2.4vw, 32px);
+  font-size: clamp(22px, 2.2vw, 28px);
   font-weight: 700;
   color: var(--fg);
 }
 
 .pricing-card__vat {
-  margin-top: 4px;
-  font-size: 12px;
-  color: var(--fg-faint);
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--fg-muted);
 }
 
 .pricing-rows {
@@ -1788,15 +1693,15 @@ button {
   padding-top: 26px;
 }
 
-/* Bottom Glow CTA */
+/* Bottom CTA */
 .glow-cta {
   border-top: 1px solid var(--border);
 }
 
 .glow-cta__title {
   margin: 0;
-  max-width: 16ch;
-  font-size: clamp(34px, 6vw, 84px);
+  max-width: 18ch;
+  font-size: clamp(32px, 5.5vw, 76px);
   line-height: 1.04;
   letter-spacing: -0.03em;
   font-weight: 700;
@@ -1813,7 +1718,7 @@ button {
   gap: 12px;
 }
 
-/* Numbered Cards (contact.html, agency.html) */
+/* Numbered Cards */
 .num-grid {
   display: grid;
   gap: 16px;
@@ -1839,12 +1744,12 @@ button {
 }
 
 .num-card:hover {
-  border-color: var(--fg-faint);
+  border-color: var(--fg);
   transform: translateY(-2px);
 }
 
 .num-card__idx {
-  color: var(--accent);
+  color: var(--fg-faint);
 }
 
 .num-card__title {
@@ -1857,7 +1762,7 @@ button {
   color: var(--fg-muted);
 }
 
-/* Case Study Grid (projects.html) */
+/* Case Study Grid (proyectos.html) */
 .case-grid {
   display: grid;
   gap: 32px 24px;
@@ -1904,7 +1809,7 @@ button {
   color: var(--fg-muted);
 }
 
-/* Contact Topic Chips & Forms (contact.html) */
+/* Contact Topic Chips & Forms (contacto.html) */
 .topic-chips {
   display: flex;
   flex-wrap: wrap;
@@ -1923,7 +1828,7 @@ button {
 }
 
 .topic-chip:hover {
-  border-color: var(--fg-muted);
+  border-color: var(--fg);
   color: var(--fg);
 }
 
@@ -1956,8 +1861,7 @@ button {
   grid-column: 1 / -1;
 }
 
-.nn-input,
-.nn-select {
+.nn-input {
   width: 100%;
   padding: 14px 18px;
   border-radius: var(--radius-s);
@@ -1968,9 +1872,8 @@ button {
   transition: border-color 0.25s var(--ease);
 }
 
-.nn-input:focus,
-.nn-select:focus {
-  border-color: var(--accent);
+.nn-input:focus {
+  border-color: var(--fg);
 }
 
 .nn-textarea {
@@ -1981,120 +1884,7 @@ button {
 .form-status {
   margin-top: 14px;
   font-size: 14px;
-  color: var(--accent);
-}
-
-/* Agency Scenarios (agency.html) */
-.scenarios-list {
-  display: grid;
-  gap: 16px;
-  margin-top: 40px;
-}
-
-.scenario-row {
-  display: grid;
-  gap: 16px;
-  padding: 28px;
-  border-radius: var(--radius-l);
-  border: 1px solid var(--border);
-  background-color: var(--bg-2);
-}
-
-@media (min-width: 768px) {
-  .scenario-row {
-    grid-template-columns: 1fr 1.5fr;
-    align-items: center;
-  }
-}
-
-.scenario-steps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.scenario-step {
-  padding: 8px 14px;
-  border-radius: 9999px;
-  border: 1px solid var(--border);
-  font-size: 13px;
-  color: var(--fg-muted);
-}
-
-/* Dedicated Booking Configurator (booking.html) */
-.booking-page-wrap {
-  padding-top: calc(var(--nav-h) + clamp(40px, 8vh, 96px));
-  padding-bottom: var(--section);
-}
-
-.booking-grid {
-  display: grid;
-  gap: 32px;
-  margin-top: 32px;
-  padding-top: 32px;
-  border-top: 1px solid var(--border);
-}
-
-@media (min-width: 1024px) {
-  .booking-grid {
-    grid-template-columns: 1fr 1.05fr;
-    gap: 48px;
-  }
-}
-
-.calendar-panel {
-  padding: 28px;
-  border-radius: var(--radius-l);
-  border: 1px solid var(--border);
-  background-color: var(--bg-2);
-}
-
-.calendar-grid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 18px;
-}
-
-.cal-head {
-  text-align: center;
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--fg-faint);
-  padding-bottom: 6px;
-}
-
-.cal-day {
-  height: 42px;
-  border-radius: var(--radius-s);
-  border: 1px solid var(--border);
-  font-size: 13px;
-  color: var(--fg-muted);
-  transition: all 0.2s var(--ease);
-}
-
-.cal-day:hover:not(:disabled) {
-  border-color: var(--fg);
   color: var(--fg);
-}
-
-.cal-day:disabled {
-  opacity: 0.3;
-  cursor: not-allowed;
-}
-
-.cal-day.is-active {
-  background-color: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
-}
-
-.slot-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 20px;
 }
 
 /* ==========================================================================
@@ -2125,8 +1915,8 @@ button {
 }
 
 .marquee__item {
-  padding-right: 0.35em;
-  font-size: clamp(56px, 12vw, 180px);
+  padding-right: 0.45em;
+  font-size: clamp(48px, 10vw, 150px);
   line-height: 0.95;
   letter-spacing: -0.04em;
   font-weight: 700;
@@ -2251,7 +2041,7 @@ button {
   width: 100%;
   padding: 12px 16px;
   border-top: 1px solid var(--border);
-  background-color: rgba(20, 20, 22, 0.92);
+  background-color: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
 }
@@ -2263,14 +2053,15 @@ button {
 }
 
 .sticky-bar__brand {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .sticky-bar__price {
   font-size: 13px;
-  color: var(--accent);
+  color: var(--fg-muted);
 }
 
 .sticky-bar__actions {
@@ -2292,7 +2083,7 @@ button {
     padding: 12px 12px 12px 28px;
     border: 1px solid var(--border);
     border-radius: 9999px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
   }
 
   .sticky-bar__info {
@@ -2317,8 +2108,8 @@ button {
   justify-content: center;
   border-radius: 9999px;
   background-color: var(--whatsapp);
-  color: #000000;
-  box-shadow: 0 10px 40px rgba(37, 211, 102, 0.35);
+  color: #ffffff;
+  box-shadow: 0 10px 30px rgba(37, 211, 102, 0.28);
   transition: transform 0.3s var(--ease), bottom 0.35s var(--ease);
 }
 
@@ -2338,7 +2129,7 @@ button {
   bottom: 0;
   z-index: 55;
   border-top: 1px solid var(--border);
-  background-color: rgba(20, 20, 22, 0.96);
+  background-color: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
 }
@@ -2379,72 +2170,6 @@ button {
 
 .cookie-banner__decline:hover {
   color: var(--fg);
-}
-
-/* Choice pills & package cards (usados en booking.html y subpáginas) */
-.booking-tabs,
-.booking-durations {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 20px;
-}
-
-.choice-pill {
-  padding: 10px 16px;
-  border-radius: 9999px;
-  border: 1px solid var(--border);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--fg-muted);
-  transition: all 0.25s var(--ease);
-}
-
-.choice-pill.is-active {
-  background-color: var(--fg);
-  border-color: var(--fg);
-  color: var(--bg);
-}
-
-.booking-packages {
-  display: grid;
-  gap: 10px;
-  margin-top: 16px;
-}
-
-@media (min-width: 640px) {
-  .booking-packages {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.package-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  padding: 16px;
-  text-align: left;
-  border-radius: var(--radius-m);
-  border: 1px solid var(--border);
-  background-color: var(--bg-2);
-  transition: border-color 0.25s var(--ease);
-}
-
-.package-card.is-active {
-  border-color: var(--accent);
-}
-
-.package-card__title {
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.package-card__rate {
-  font-size: 12px;
-  color: var(--fg-muted);
 }
 
 /* ==========================================================================

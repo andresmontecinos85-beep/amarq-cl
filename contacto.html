@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CONTACTO — ESTUDIO ARQ.</title>
+  <meta name="description" content="Cotiza tu proyecto de arquitectura, construcción o regularización DOM en Peñalolén y Santiago.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container-nn header-inner">
+      <a href="index.html" class="brand-logo" aria-label="ESTUDIO ARQ. Inicio"><span>ESTUDIO ARQ.</span></a>
+      <nav class="nav-desktop" aria-label="Navegación principal">
+        <a href="arquitectura.html">ARQUITECTURA</a>
+        <a href="construccion.html">CONSTRUCCIÓN</a>
+        <a href="permisologia.html">PERMISOLOGÍA</a>
+        <a href="proyectos.html">PROYECTOS</a>
+        <a href="contacto.html" aria-current="page">CONTACTO</a>
+      </nav>
+      <div class="header-actions">
+        <a href="tel:+56900000000" class="header-phone t-mono">+56 9 0000 0000</a>
+        <a href="#formulario" class="btn btn--accent btn--nav header-reserve">COTIZAR</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-drawer__nav" aria-label="Menú móvil">
+      <a href="arquitectura.html">ARQUITECTURA</a>
+      <a href="construccion.html">CONSTRUCCIÓN</a>
+      <a href="permisologia.html">PERMISOLOGÍA</a>
+      <a href="proyectos.html">PROYECTOS</a>
+      <a href="contacto.html" aria-current="page">CONTACTO</a>
+    </nav>
+    <div class="mobile-drawer__meta">
+      <span class="t-eyebrow">Peñalolén · Santiago</span>
+      <a href="tel:+56900000000" class="t-mono">+56 9 0000 0000</a>
+    </div>
+  </div>
+
+  <main>
+
+    <section class="hero hero--compact" id="heroSection">
+      <div class="hero__media">
+        <img src="assets/img/arq-hero.jpg" alt="Contacto ESTUDIO ARQ. Peñalolén">
+      </div>
+      <div class="hero__scrim" aria-hidden="true"></div>
+
+      <div class="container-nn hero__content">
+        <div class="hero__inner">
+          <div class="line-clip">
+            <h1 class="t-hero anim-line-up" style="--delay: 0.12s;">CONTACTO</h1>
+          </div>
+          <p class="t-lead hero__lead anim-fade-up" style="--delay: 0.35s;">
+            Cuéntanos sobre tu terreno, ampliación, obra o trámite municipal en Peñalolén y Santiago.
+          </p>
+          <div class="hero__cta-row anim-fade-up" style="--delay: 0.50s;">
+            <a href="#formulario" class="btn btn--accent btn--lg">ENVIAR MENSAJE</a>
+            <a href="https://wa.me/56900000000" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--lg">WHATSAPP</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-nn" id="datos">
+      <div class="container-nn">
+        <h2 class="t-h2 reveal">Canales directos</h2>
+
+        <div class="num-grid">
+          <a href="mailto:contacto@estudioarq.cl" class="num-card reveal" style="--reveal-delay: 0ms;">
+            <span class="t-mono num-card__idx">01</span>
+            <div>
+              <h3 class="t-h3 num-card__title">EMAIL</h3>
+              <p class="num-card__text">contacto@estudioarq.cl</p>
+            </div>
+          </a>
+
+          <a href="tel:+56900000000" class="num-card reveal" style="--reveal-delay: 90ms;">
+            <span class="t-mono num-card__idx">02</span>
+            <div>
+              <h3 class="t-h3 num-card__title">TELÉFONO / WHATSAPP</h3>
+              <p class="num-card__text t-mono">+56 9 0000 0000</p>
+            </div>
+          </a>
+
+          <div class="num-card reveal" style="--reveal-delay: 180ms;">
+            <span class="t-mono num-card__idx">03</span>
+            <div>
+              <h3 class="t-h3 num-card__title">UBICACIÓN</h3>
+              <p class="num-card__text">Peñalolén, Santiago · Chile<br>Lun–Vie 09:00–19:00</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-nn section-nn--flush-top" id="formulario">
+      <div class="container-nn">
+        <h2 class="t-h2 reveal">Conversemos sobre tu proyecto.</h2>
+
+        <div class="topic-chips" data-topic-group data-topic-input="contactoTema">
+          <button type="button" class="topic-chip is-active" data-topic-value="Arquitectura">01 Arquitectura</button>
+          <button type="button" class="topic-chip" data-topic-value="Construcción">02 Construcción</button>
+          <button type="button" class="topic-chip" data-topic-value="Permisología / Regularización">03 Permisología / Regularización</button>
+          <button type="button" class="topic-chip" data-topic-value="Estudio de Cabida">04 Estudio de Cabida</button>
+          <button type="button" class="topic-chip" data-topic-value="Otra consulta">05 Otra consulta</button>
+        </div>
+
+        <form class="form-grid form-grid--2col" data-contact-form data-status-id="contactoFormStatus" novalidate>
+          <input type="hidden" id="contactoTema" value="Arquitectura">
+          <div class="nn-field">
+            <label class="t-eyebrow" for="contactEmail">Correo electrónico *</label>
+            <input class="nn-input" id="contactEmail" type="email" placeholder="nombre@correo.cl" required>
+          </div>
+          <div class="nn-field">
+            <label class="t-eyebrow" for="contactPhone">Teléfono / WhatsApp</label>
+            <input class="nn-input" id="contactPhone" type="tel" placeholder="+56 9 ...">
+          </div>
+          <div class="nn-field">
+            <label class="t-eyebrow" for="contactComuna">Comuna / Dirección</label>
+            <input class="nn-input" id="contactComuna" type="text" placeholder="Peñalolén, La Reina, Ñuñoa...">
+          </div>
+          <div class="nn-field">
+            <label class="t-eyebrow" for="contactMetros">Superficie aproximada (m²)</label>
+            <input class="nn-input" id="contactMetros" type="text" placeholder="Ej. 140 m²">
+          </div>
+          <div class="nn-field nn-field--full">
+            <label class="t-eyebrow" for="contactMsg">Cuéntanos qué necesitas *</label>
+            <textarea class="nn-input nn-textarea" id="contactMsg" placeholder="Describe brevemente tu terreno, obra o regularización..." required></textarea>
+          </div>
+          <div class="nn-field nn-field--full">
+            <button type="submit" class="btn btn--accent btn--lg" style="width: fit-content;">ENVIAR CONSULTA</button>
+            <p class="form-status" id="contactoFormStatus" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee">
+        <span class="marquee__item">ARQUITECTURA · CONSTRUCCIÓN · PERMISOLOGÍA</span>
+        <span class="marquee__item">ARQUITECTURA · CONSTRUCCIÓN · PERMISOLOGÍA</span>
+      </div>
+    </div>
+    <div class="container-nn">
+      <div class="footer-grid">
+        <div>
+          <p class="t-h3 footer-tagline">DISEÑO, OBRA Y GESTIÓN MUNICIPAL SIN FRICCIÓN</p>
+          <div class="footer-contact">
+            <a href="mailto:contacto@estudioarq.cl">contacto@estudioarq.cl</a>
+            <a href="tel:+56900000000" class="t-mono">+56 9 0000 0000</a>
+            <span>PEÑALOLÉN, SANTIAGO · CHILE</span>
+            <span>Lun–Vie 09:00–19:00 · Visitas a obra previa cita</span>
+          </div>
+        </div>
+        <div>
+          <p class="t-eyebrow">SERVICIOS</p>
+          <div class="footer-col__list">
+            <a href="arquitectura.html">ARQUITECTURA</a><a href="construccion.html">CONSTRUCCIÓN</a>
+            <a href="permisologia.html">PERMISOLOGÍA</a><a href="proyectos.html">PROYECTOS</a>
+          </div>
+        </div>
+        <div>
+          <p class="t-eyebrow">ESTUDIO</p>
+          <div class="footer-col__list">
+            <a href="index.html">INICIO</a><a href="contacto.html">COTIZAR</a><a href="contacto.html">CONTACTO</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© ESTUDIO ARQ. — Peñalolén, Santiago</span>
+        <div class="footer-socials"><a href="contacto.html">Instagram</a><a href="contacto.html">LinkedIn</a><a href="contacto.html">WhatsApp</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="sticky-bar-wrap" id="stickyBar">
+    <div class="sticky-bar">
+      <div class="sticky-bar__info">
+        <span class="sticky-bar__brand">CONTACTO</span>
+        <span class="sticky-bar__price t-mono">Peñalolén · Santiago</span>
+      </div>
+      <div class="sticky-bar__actions">
+        <a href="#formulario" class="btn btn--accent btn--sm">ESCRIBIR</a>
+        <a href="https://wa.me/56900000000" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <a href="https://wa.me/56900000000" target="_blank" rel="noopener noreferrer" class="whatsapp-fab" aria-label="Escribir por WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .1 5.36.1 11.96c0 2.11.55 4.17 1.6 5.98L0 24l6.23-1.63a11.9 11.9 0 0 0 5.83 1.49h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.24-6.2-3.51-8.42zm-8.46 18.35h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.7.97.99-3.6-.24-.37a9.9 9.9 0 0 1-1.52-5.27c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.91a9.86 9.86 0 0 1 2.91 7.02c0 5.47-4.46 9.86-9.96 9.86zm5.44-7.43c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.88 1.21 3.08.15.2 2.09 3.2 5.06 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+  </a>
+
+  <aside class="cookie-banner" id="cookieBanner" aria-label="Aviso de cookies">
+    <div class="container-nn cookie-banner__inner">
+      <p class="cookie-banner__text">Usamos cookies esenciales para recordar tus preferencias y mantener el sitio rápido.</p>
+      <div class="cookie-banner__actions">
+        <button type="button" class="cookie-banner__decline" id="cookieDecline">Rechazar</button>
+        <button type="button" class="btn btn--accent btn--sm" id="cookieAccept">ACEPTAR</button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>

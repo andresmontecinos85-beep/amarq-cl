@@ -1,10 +1,8 @@
 (() => {
   "use strict";
 
-  const VAT_RATE = 0.081;
-
   // =========================================================================
-  // 1. UTILIDADES Y BUCLE UNIFICADO requestAnimationFrame PARA SCROLL
+  // 1. BUCLE UNIFICADO requestAnimationFrame PARA SCROLL Y REVEALS
   // =========================================================================
   const header = document.getElementById("siteHeader");
   const showreelTrack = document.getElementById("showreelTrack");
@@ -134,7 +132,7 @@
   }
 
   // =========================================================================
-  // 4. MENÚ MÓVIL FULL-SCREEN & SELECTOR DE IDIOMA (FR / EN)
+  // 4. MENÚ MÓVIL FULL-SCREEN
   // =========================================================================
   const menuToggle = document.getElementById("menuToggle");
   const mobileDrawer = document.getElementById("mobileDrawer");
@@ -158,19 +156,8 @@
     });
   }
 
-  const langButtons = document.querySelectorAll("[data-lang]");
-  langButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const selected = btn.getAttribute("data-lang") || "en";
-      document.documentElement.lang = selected;
-      langButtons.forEach((b) => {
-        b.classList.toggle("is-active", b.getAttribute("data-lang") === selected);
-      });
-    });
-  });
-
   // =========================================================================
-  // 5. STICKY #SPACES SWITCHER (photo.html, video.html, music.html)
+  // 5. STICKY SWITCHER EN SUBPÁGINAS (arquitectura, construccion, permisologia)
   // =========================================================================
   document.querySelectorAll("[data-spaces-switcher]").forEach((switcher) => {
     const steps = Array.from(switcher.querySelectorAll(".space-step"));
@@ -208,7 +195,7 @@
   });
 
   // =========================================================================
-  // 6. ACORDEONES DE EQUIPAMIENTO / GEAR (CSS Grid 0fr -> 1fr)
+  // 6. ACORDEONES DE ETAPAS Y ALCANCES (CSS Grid 0fr -> 1fr)
   // =========================================================================
   document.querySelectorAll("[data-accordion]").forEach((accRoot) => {
     const items = accRoot.querySelectorAll(".acc-item");
@@ -223,22 +210,6 @@
     });
   });
 
-  document.querySelectorAll("[data-toggle-target]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const id = btn.getAttribute("data-toggle-target");
-      const target = id ? document.getElementById(id) : null;
-      if (!target) return;
-      const isHidden = target.hasAttribute("hidden");
-      if (isHidden) {
-        target.removeAttribute("hidden");
-        btn.setAttribute("aria-expanded", "true");
-      } else {
-        target.setAttribute("hidden", "");
-        btn.setAttribute("aria-expanded", "false");
-      }
-    });
-  });
-
   // =========================================================================
   // 7. GALERÍA MASONRY + LIGHTBOX FULLSCREEN
   // =========================================================================
@@ -250,11 +221,11 @@
     if (lightboxDialog || lightboxItems.length === 0) return;
     const wrapper = document.createElement("div");
     wrapper.innerHTML = `
-      <div class="lightbox" id="lightboxDialog" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Image viewer">
-        <button type="button" class="lightbox__close" id="lbClose" aria-label="Close gallery">✕</button>
-        <button type="button" class="lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="Previous image">←</button>
+      <div class="lightbox" id="lightboxDialog" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Visor de imágenes">
+        <button type="button" class="lightbox__close" id="lbClose" aria-label="Cerrar galería">✕</button>
+        <button type="button" class="lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="Imagen anterior">←</button>
         <img class="lightbox__img" id="lbImg" src="" alt="">
-        <button type="button" class="lightbox__nav lightbox__nav--next" id="lbNext" aria-label="Next image">→</button>
+        <button type="button" class="lightbox__nav lightbox__nav--next" id="lbNext" aria-label="Imagen siguiente">→</button>
         <div class="lightbox__caption t-mono" id="lbCaption"></div>
       </div>
     `;
@@ -391,7 +362,7 @@
   }
 
   // =========================================================================
-  // 9. CHIPS Y FORMULARIOS DE CONTACTO (contact.html)
+  // 9. CHIPS Y FORMULARIO DE CONTACTO (contacto.html)
   // =========================================================================
   document.querySelectorAll("[data-topic-group]").forEach((group) => {
     const chips = group.querySelectorAll(".topic-chip");
@@ -418,225 +389,31 @@
       const messageInput = form.querySelector("textarea");
 
       if (emailInput && !emailInput.value.trim()) {
-        if (statusEl) statusEl.textContent = "Please enter a valid email address.";
+        if (statusEl) statusEl.textContent = "Por favor ingresa un correo electrónico válido.";
         emailInput.focus();
         return;
       }
       if (messageInput && !messageInput.value.trim()) {
-        if (statusEl) statusEl.textContent = "Please add a short message about your project.";
+        if (statusEl) statusEl.textContent = "Por favor cuéntanos brevemente sobre tu proyecto.";
         messageInput.focus();
         return;
       }
 
       if (statusEl) {
         statusEl.textContent =
-          "Message ready. Connect this form to your email endpoint or Formspree to receive inquiries directly.";
+          "Mensaje preparado. Conecta este formulario a tu correo o Formspree para recibir consultas directamente.";
       }
       form.reset();
     });
   });
 
   // =========================================================================
-  // 10. CONFIGURADOR DEDICADO DE RESERVA (booking.html)
-  // =========================================================================
-  const bookingRoot = document.getElementById("bookingConfigurator");
-  if (bookingRoot) {
-    const CATALOG = {
-      photo: [
-        {
-          id: "photo-basic",
-          name: "Photo Basic",
-          rate: 150,
-          desc: "Main cyclorama & backdrops access with standard studio amenities.",
-        },
-        {
-          id: "photo-advanced",
-          name: "Photo Advanced",
-          rate: 210,
-          desc: "Full lighting kit (Amaran, Godox & Profoto) plus tethering station.",
-        },
-        {
-          id: "photo-premium",
-          name: "Photo Premium",
-          rate: 320,
-          desc: "Full studio access with technical assistant & lighting pre-setup.",
-        },
-      ],
-      podcast: [
-        {
-          id: "podcast-audio",
-          name: "Podcast Audio",
-          rate: 150,
-          desc: "Sound-treated set with broadcast microphones and multitrack recorder.",
-        },
-        {
-          id: "podcast-multicam",
-          name: "Podcast Multi-Cam",
-          rate: 200,
-          desc: "3-camera 4K setup, studio lighting and on-site operator.",
-        },
-        {
-          id: "podcast-full",
-          name: "Podcast Full Prod.",
-          rate: 290,
-          desc: "Recording, multi-cam shoot, audio mix & social reel cutdowns.",
-        },
-      ],
-      music: [
-        {
-          id: "music-booth",
-          name: "Vocal Booth",
-          rate: 100,
-          desc: "Control room & vocal booth access with Neumann & analog chain.",
-        },
-        {
-          id: "music-engineer",
-          name: "With Engineer",
-          rate: 165,
-          desc: "Studio session with dedicated recording engineer.",
-        },
-        {
-          id: "music-mix",
-          name: "Record & Mix",
-          rate: 230,
-          desc: "Full tracking session plus rough mix & stems delivery.",
-        },
-      ],
-    };
-
-    const params = new URLSearchParams(window.location.search);
-    const paramStudio = params.get("studio");
-    let currentStudio = CATALOG[paramStudio] ? paramStudio : "photo";
-    let currentPackageIdx = 0;
-    let currentHours = 2;
-    let selectedDay = "10";
-    let selectedSlot = "14:00";
-
-    const tabBtns = bookingRoot.querySelectorAll("[data-studio-tab]");
-    const pkgSelect = document.getElementById("bookingPackageSelect");
-    const pkgCardsWrap = document.getElementById("bookingPackages");
-    const pkgDescEl = document.getElementById("bookingPackageDesc");
-    const hourBtns = bookingRoot.querySelectorAll("[data-hours]");
-    const totalEl = document.getElementById("bookingTotal");
-    const vatEl = document.getElementById("bookingVat");
-    const dayBtns = bookingRoot.querySelectorAll("[data-cal-day]");
-    const slotBtns = bookingRoot.querySelectorAll("[data-time-slot]");
-    const confirmBtn = document.getElementById("bookingConfirmBtn");
-    const statusEl = document.getElementById("bookingConfirmStatus");
-
-    const renderBookingPage = () => {
-      const pkgs = CATALOG[currentStudio] || CATALOG.photo;
-      if (currentPackageIdx >= pkgs.length) currentPackageIdx = 0;
-      const activePkg = pkgs[currentPackageIdx];
-
-      tabBtns.forEach((b) =>
-        b.classList.toggle("is-active", b.getAttribute("data-studio-tab") === currentStudio)
-      );
-      hourBtns.forEach((b) =>
-        b.classList.toggle("is-active", Number(b.getAttribute("data-hours")) === currentHours)
-      );
-      dayBtns.forEach((b) =>
-        b.classList.toggle("is-active", b.getAttribute("data-cal-day") === selectedDay)
-      );
-      slotBtns.forEach((b) =>
-        b.classList.toggle("is-active", b.getAttribute("data-time-slot") === selectedSlot)
-      );
-
-      if (pkgSelect) {
-        pkgSelect.innerHTML = pkgs
-          .map((p, i) => `<option value="${i}">${p.name} — ${p.rate} CHF/h excl. VAT</option>`)
-          .join("");
-        pkgSelect.value = String(currentPackageIdx);
-      }
-
-      if (pkgCardsWrap) {
-        pkgCardsWrap.innerHTML = pkgs
-          .map(
-            (p, i) => `
-            <button type="button" class="package-card ${i === currentPackageIdx ? "is-active" : ""}" data-pkg-idx="${i}">
-              <span class="package-card__title">${p.name}</span>
-              <span class="package-card__rate t-mono">${p.rate} CHF/h excl. VAT</span>
-            </button>
-          `
-          )
-          .join("");
-
-        pkgCardsWrap.querySelectorAll("[data-pkg-idx]").forEach((card) => {
-          card.addEventListener("click", () => {
-            currentPackageIdx = Number(card.getAttribute("data-pkg-idx")) || 0;
-            renderBookingPage();
-          });
-        });
-      }
-
-      if (pkgDescEl) pkgDescEl.textContent = activePkg.desc;
-
-      const subtotal = activePkg.rate * currentHours;
-      const inclVat = (subtotal * (1 + VAT_RATE)).toFixed(2);
-      if (totalEl) totalEl.textContent = `CHF ${subtotal} excl. VAT`;
-      if (vatEl) vatEl.textContent = `CHF ${inclVat} incl. VAT · VAT 8.1%`;
-    };
-
-    tabBtns.forEach((b) => {
-      b.addEventListener("click", () => {
-        currentStudio = b.getAttribute("data-studio-tab") || "photo";
-        currentPackageIdx = 0;
-        if (statusEl) statusEl.textContent = "";
-        renderBookingPage();
-      });
-    });
-
-    if (pkgSelect) {
-      pkgSelect.addEventListener("change", () => {
-        currentPackageIdx = Number(pkgSelect.value) || 0;
-        if (statusEl) statusEl.textContent = "";
-        renderBookingPage();
-      });
-    }
-
-    hourBtns.forEach((b) => {
-      b.addEventListener("click", () => {
-        currentHours = Number(b.getAttribute("data-hours")) || 2;
-        if (statusEl) statusEl.textContent = "";
-        renderBookingPage();
-      });
-    });
-
-    dayBtns.forEach((b) => {
-      b.addEventListener("click", () => {
-        selectedDay = b.getAttribute("data-cal-day") || "10";
-        if (statusEl) statusEl.textContent = "";
-        renderBookingPage();
-      });
-    });
-
-    slotBtns.forEach((b) => {
-      b.addEventListener("click", () => {
-        selectedSlot = b.getAttribute("data-time-slot") || "14:00";
-        if (statusEl) statusEl.textContent = "";
-        renderBookingPage();
-      });
-    });
-
-    if (confirmBtn) {
-      confirmBtn.addEventListener("click", () => {
-        const activePkg = (CATALOG[currentStudio] || CATALOG.photo)[currentPackageIdx];
-        if (statusEl) {
-          statusEl.textContent = `Reservation summary ready: ${activePkg.name} · ${currentHours} h on Dec ${selectedDay}, 2026 at ${selectedSlot} (Geneva time).`;
-        }
-      });
-    }
-
-    renderBookingPage();
-  }
-
-  // =========================================================================
-  // 11. COOKIE BANNER + AJUSTE DINÁMICO DE --cookie-offset
+  // 10. COOKIE BANNER + AJUSTE DINÁMICO DE --cookie-offset
   // =========================================================================
   const cookieBanner = document.getElementById("cookieBanner");
   const cookieAccept = document.getElementById("cookieAccept");
   const cookieDecline = document.getElementById("cookieDecline");
-  const COOKIE_KEY = "noname_cookie_choice";
+  const COOKIE_KEY = "estudio_arq_cookies";
 
   const syncCookieOffset = () => {
     if (!cookieBanner || cookieBanner.classList.contains("is-hidden")) {
@@ -682,7 +459,7 @@
   }
 
   // =========================================================================
-  // 12. TECLADO GLOBAL (Escape, Flechas Lightbox)
+  // 11. TECLADO GLOBAL (Escape, Flechas Lightbox)
   // =========================================================================
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
