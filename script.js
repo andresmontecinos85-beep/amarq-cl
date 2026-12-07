@@ -470,4 +470,82 @@
       if (e.key === "ArrowRight") openLightbox(lightboxIndex + 1);
     }
   });
+
+  // =========================================================================
+  // 12. COPIAR CORREO AL PORTAPAPELES (CLIPBOARD) + TOAST
+  // =========================================================================
+  let copyToastEl = null;
+  let copyToastTimer = null;
+
+  const showCopyToast = (message) => {
+    if (!copyToastEl) {
+      copyToastEl = document.createElement("div");
+      copyToastEl.className = "copy-toast";
+      copyToastEl.setAttribute("role", "status");
+      copyToastEl.setAttribute("aria-live", "polite");
+      document.body.appendChild(copyToastEl);
+    }
+    copyToastEl.innerHTML = `<span class="copy-toast__check" aria-hidden="true">✓</span><span>${message}</span>`;
+    void copyToastEl.offsetWidth;
+    copyToastEl.classList.add("is-visible");
+
+    if (copyToastTimer) window.clearTimeout(copyToastTimer);
+    copyToastTimer = window.setTimeout(() => {
+      if (copyToastEl) copyToastEl.classList.remove("is-visible");
+    }, 3400);
+  };
+
+  const copyTextToClipboard = async (text) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (_) {
+        // Continuar con fallback
+      }
+    }
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (_) {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    return ok;
+  };
+
+  document.querySelectorAll('a[href^="mailto:"], [data-copy-email]').forEach((el) => {
+    el.addEventListener("click", async (e) => {
+      e.preventDefault();
+      const email =
+        el.getAttribute("data-copy-email") ||
+        (el.getAttribute("href") || "").replace(/^mailto:/i, "").split("?")[0].trim();
+      if (!email) return;
+
+      await copyTextToClipboard(email);
+      showCopyToast(`El correo se ha copiado a tu portapapeles: ${email}`);
+
+      const feedbackEl = el.querySelector("[data-copy-feedback]");
+      if (feedbackEl) {
+        if (!feedbackEl.dataset.originalText) {
+          feedbackEl.dataset.originalText = feedbackEl.textContent;
+        }
+        feedbackEl.textContent = "✓ Correo copiado al portapapeles";
+        if (feedbackEl._copyResetTimer) {
+          window.clearTimeout(feedbackEl._copyResetTimer);
+        }
+        feedbackEl._copyResetTimer = window.setTimeout(() => {
+          feedbackEl.textContent = feedbackEl.dataset.originalText;
+        }, 2600);
+      }
+    });
+  });
 })();

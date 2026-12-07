@@ -2260,6 +2260,52 @@ button {
 }
 
 /* ==========================================================================
+   TOAST DE COPIADO AL PORTAPAPELES (CLIPBOARD)
+   ========================================================================== */
+
+.copy-toast {
+  position: fixed;
+  top: 88px;
+  left: 50%;
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 32px);
+  padding: 12px 20px;
+  border-radius: 999px;
+  background-color: var(--fg);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -12px);
+  transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
+}
+
+.copy-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.copy-toast__check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background-color: #25d366;
+  color: #0b0b0c;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
    ACCESIBILIDAD: REDUCED MOTION
    ========================================================================== */
 
