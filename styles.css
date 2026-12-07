@@ -424,6 +424,25 @@ button {
   opacity: 0.65;
 }
 
+.brand-logo__img {
+  height: 22px;
+  width: auto;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .brand-logo__img {
+    height: 26px;
+  }
+}
+
+.footer-logo {
+  height: 26px;
+  width: auto;
+  margin-bottom: 20px;
+  display: block;
+}
+
 .nav-desktop {
   display: none;
   align-items: center;

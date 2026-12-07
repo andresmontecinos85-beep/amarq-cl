@@ -401,7 +401,7 @@
 
       if (statusEl) {
         statusEl.textContent =
-          "Mensaje preparado. Conecta este formulario a tu correo o Formspree para recibir consultas directamente.";
+          "Mensaje preparado. Escríbenos directo a amarq.arquitecto@gmail.com o por WhatsApp al +56 9 9827 3635.";
       }
       form.reset();
     });
@@ -413,7 +413,7 @@
   const cookieBanner = document.getElementById("cookieBanner");
   const cookieAccept = document.getElementById("cookieAccept");
   const cookieDecline = document.getElementById("cookieDecline");
-  const COOKIE_KEY = "estudio_arq_cookies";
+  const COOKIE_KEY = "amarq_cookies";
 
   const syncCookieOffset = () => {
     if (!cookieBanner || cookieBanner.classList.contains("is-hidden")) {
