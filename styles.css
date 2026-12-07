@@ -425,20 +425,14 @@ button {
 }
 
 .brand-logo__img {
-  height: 22px;
-  width: auto;
+  width: 127px;
+  height: 26px;
   display: block;
 }
 
-@media (min-width: 768px) {
-  .brand-logo__img {
-    height: 26px;
-  }
-}
-
 .footer-logo {
-  height: 26px;
-  width: auto;
+  width: 156px;
+  height: 32px;
   margin-bottom: 20px;
   display: block;
 }
@@ -450,6 +444,8 @@ button {
 }
 
 .nav-desktop a {
+  position: relative;
+  padding-bottom: 4px;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.11em;
@@ -458,9 +454,28 @@ button {
   transition: color 0.25s var(--ease);
 }
 
+.nav-desktop a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background-color: var(--fg);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.42s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
 .nav-desktop a:hover,
 .nav-desktop a[aria-current="page"] {
   color: var(--fg);
+}
+
+.nav-desktop a:hover::after,
+.nav-desktop a[aria-current="page"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 
 .header-actions {
@@ -2062,8 +2077,33 @@ button {
   color: var(--fg-muted);
 }
 
+.footer-col__list a {
+  position: relative;
+  width: fit-content;
+  padding-bottom: 2px;
+  transition: color 0.25s var(--ease);
+}
+
+.footer-col__list a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--fg);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.42s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
 .footer-col__list a:hover {
   color: var(--fg);
+}
+
+.footer-col__list a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 
 .footer-bottom {
@@ -2306,10 +2346,164 @@ button {
 }
 
 /* ==========================================================================
+   CORTINA INTRO ARQUITECTÓNICA (INSPIRADA EN BCG BUILDING DESIGN)
+   ========================================================================== */
+
+.intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #0b0b0c;
+  color: #f4f4f2;
+  padding: 24px clamp(20px, 4vw, 48px) clamp(20px, 3.5vh, 40px);
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  transition: transform 1.05s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.intro-curtain__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  opacity: 0;
+  transform: translateY(-8px);
+  animation: introTopIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+}
+
+.intro-curtain__clock {
+  color: #ffffff;
+}
+
+.intro-curtain__bottom {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.intro-curtain__rule {
+  width: 100%;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.16);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: introRuleIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+.intro-curtain__logo-clip {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  padding-top: 8px;
+}
+
+.intro-curtain__logo {
+  display: block;
+  width: min(100%, 956px);
+  height: auto;
+  transform: translateY(108%);
+  animation: introLogoUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+}
+
+@media (max-width: 639px) {
+  .intro-curtain__logo {
+    width: min(100%, 360px);
+  }
+}
+
+@keyframes introTopIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes introRuleIn {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes introLogoUp {
+  to {
+    transform: translateY(0);
+  }
+}
+
+body.intro-active {
+  overflow: hidden;
+}
+
+body.intro-active .brand-logo,
+body.intro-lifting:not(.intro-done) .brand-logo {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+body.intro-active .hero__media img {
+  transform: scale(1.07);
+}
+
+body.intro-active .anim-line-up,
+body.intro-active .anim-fade-up {
+  animation-play-state: paused;
+}
+
+body.intro-lifting .intro-curtain {
+  transform: translate3d(0, -100%, 0);
+  pointer-events: none;
+}
+
+body.intro-lifting .hero__media img {
+  transform: scale(1);
+  transition: transform 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.intro-lifting .anim-line-up,
+body.intro-lifting .anim-fade-up {
+  animation-play-state: running;
+}
+
+body.intro-done .brand-logo {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.intro-curtain.is-gone {
+  display: none;
+}
+
+/* ==========================================================================
    ACCESIBILIDAD: REDUCED MOTION
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
+  .intro-curtain {
+    display: none !important;
+  }
+
+  body.intro-active {
+    overflow: auto;
+  }
+
+  body.intro-active .brand-logo,
+  body.intro-lifting:not(.intro-done) .brand-logo {
+    opacity: 1;
+    transform: none;
+  }
+
   *,
   *::before,
   *::after {

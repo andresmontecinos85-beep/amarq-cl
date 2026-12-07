@@ -548,4 +548,69 @@
       }
     });
   });
+
+  // =========================================================================
+  // 13. CORTINA INTRO ARQUITECTÓNICA (ESTILO BCG) + RELOJ SANTIAGO
+  // =========================================================================
+  const introCurtain = document.getElementById("introCurtain");
+  const introClock = document.getElementById("introClock");
+
+  if (introCurtain) {
+    const prefersReduced =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const updateSantiagoClock = () => {
+      if (!introClock) return;
+      try {
+        const now = new Date();
+        const timeStr = new Intl.DateTimeFormat("es-CL", {
+          timeZone: "America/Santiago",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false,
+        }).format(now);
+        introClock.textContent = `${timeStr}  Peñalolén, CL`;
+      } catch (_) {
+        introClock.textContent = "Peñalolén, CL";
+      }
+    };
+
+    if (prefersReduced) {
+      document.body.classList.remove("intro-active");
+      document.body.classList.add("intro-done");
+      introCurtain.classList.add("is-gone");
+    } else {
+      updateSantiagoClock();
+      const clockInterval = window.setInterval(updateSantiagoClock, 1000);
+
+      let started = false;
+      const runCurtainLift = () => {
+        if (started) return;
+        started = true;
+
+        window.setTimeout(() => {
+          document.body.classList.add("intro-lifting");
+          document.body.classList.remove("intro-active");
+        }, 900);
+
+        window.setTimeout(() => {
+          document.body.classList.add("intro-done");
+        }, 1620);
+
+        window.setTimeout(() => {
+          introCurtain.classList.add("is-gone");
+          window.clearInterval(clockInterval);
+        }, 2150);
+      };
+
+      if (document.readyState === "complete") {
+        runCurtainLift();
+      } else {
+        window.addEventListener("load", runCurtainLift, { once: true });
+        // Respaldo por si alguna imagen externa tarda demasiado
+        window.setTimeout(runCurtainLift, 1100);
+      }
+    }
+  }
 })();
