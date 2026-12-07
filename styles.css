@@ -778,9 +778,10 @@ button {
   z-index: 1;
 }
 
-.pillar-card__title {
+.pillar-card .pillar-card__title {
   margin-top: 12px;
   font-size: clamp(24px, 2.8vw, 44px);
+  line-height: 1.08;
   overflow-wrap: break-word;
 }
 
