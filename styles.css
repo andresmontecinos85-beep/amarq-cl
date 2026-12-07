@@ -1765,6 +1765,71 @@ button {
   color: var(--fg-muted);
 }
 
+/* Catálogo de servicios (12 ítems de Tramitología) */
+.service-index-grid {
+  display: grid;
+  gap: 0 28px;
+  margin-top: 40px;
+  border-top: 1px solid var(--border);
+}
+
+@media (min-width: 640px) {
+  .service-index-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .service-index-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.service-index-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 22px 4px;
+  border-bottom: 1px solid var(--border);
+  transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.service-index-item:hover {
+  border-bottom-color: var(--fg);
+}
+
+.service-index-item__left {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  min-width: 0;
+}
+
+.service-index-item__num {
+  font-size: 12px;
+  color: var(--fg-faint);
+  flex-shrink: 0;
+}
+
+.service-index-item__title {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--fg);
+}
+
+.service-index-item__arrow {
+  font-size: 14px;
+  color: var(--fg-faint);
+  transition: transform 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.service-index-item:hover .service-index-item__arrow {
+  color: var(--fg);
+  transform: translateX(4px);
+}
+
 /* Case Study Grid (proyectos.html) */
 .case-grid {
   display: grid;
